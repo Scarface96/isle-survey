@@ -48,6 +48,19 @@
   </section>
 </main>
 <noscript>Isle Survey needs JavaScript.</noscript>
-<script type="module" src="js/main.js"></script>
+<script>
+// A dropped connection can lose one of the script files. Try once more, then say so.
+function lost() {
+  let again = true;
+  try { again = !sessionStorage.getItem('retried'); sessionStorage.setItem('retried', '1'); } catch { again = false; }
+  if (again) return location.reload();
+  const note = document.createElement('p');
+  note.textContent = 'Part of this page didn’t load. Check your connection and reload.';
+  note.style.cssText = 'position:fixed;inset:0 0 auto;z-index:9;margin:0;padding:14px;background:#fff;color:#111;text-align:center';
+  document.body.append(note);
+}
+function loaded() { try { sessionStorage.removeItem('retried'); } catch { /* nothing to clear */ } }
+</script>
+<script type="module" src="js/main.js" onerror="lost()" onload="loaded()"></script>
 </body>
 </html>

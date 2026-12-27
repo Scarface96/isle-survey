@@ -2,6 +2,8 @@
 
 Type any words and get an imaginary island, drawn as a hiking map. Then find the best walk across it.
 
+**[Open it in your browser](https://scarface96.github.io/isle-survey/)**
+
 ![A contour map of an island with peaks, lakes, rivers and villages](docs/preview.png)
 
 The same words always give the same island. Drag the two pins, choose the quickest, gentlest or shortest way, and read the time, the climb and the height profile. The address keeps the island, so `#quiet-otter-1` can be shared.
@@ -33,4 +35,4 @@ npm test         # run the tests
 
 ## Put it online
 
-In the repository's settings, open **Pages**, choose **Deploy from a branch**, then pick `main` and `/docs`.
+It is hosted with GitHub Pages from the `main` branch. Every push to `main` updates the site.
